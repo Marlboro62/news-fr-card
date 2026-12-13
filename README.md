@@ -204,4 +204,4 @@ Première version stable (regroupe les bêtas 0.1.0b1 à b4) :
 
 ## Licence
 
-[MIT](LICENSE) © 2026 Marlboro62. Les titres, résumés et images affichés appartiennent à leurs médias respectifs.
+[AGPL-3.0](LICENSE) © 2026 Marlboro62. Les titres, résumés et images affichés appartiennent à leurs médias respectifs.
