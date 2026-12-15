@@ -172,6 +172,11 @@ Uniquement via les [issues GitHub](https://github.com/Marlboro62/news-fr-card/is
 
 ## Historique des versions
 
+### 0.1.5
+
+- 🐛 **Carte bien rechargée après la mise à jour** : numéro de version interne aligné (il était resté à 0.1.3).
+- 📄 **Licence AGPL-3.0** à partir de cette version (MIT jusqu'à la 0.1.4).
+
 ### 0.1.4
 
 - 🎨 **Nouvelle icône** : carte de France tricolore avec la Corse.
