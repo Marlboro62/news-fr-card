@@ -122,3 +122,13 @@ def test_titre_vide_ecarte():
 </channel></rss>""".encode()
     titres = [a["title"] for a in parse_feed(xml, 10)]
     assert titres == ["Le logement, urgence parmi tant d'autres - Courrier picard", "- 20 % sur les billets de train pour les fêtes"]
+
+
+def test_plusieurs_images_dans_une_balise():
+    """CNews : plusieurs adresses séparées par des virgules dans la même balise : la première est gardée."""
+    one = b"https://static.cnews.fr/img.jpg"
+    (a,) = parse_feed(SITEMAP.replace(one, one + b", https://static.cnews.fr/b.png, https://static.cnews.fr/c.jpg"), 5)
+    assert a["image"] == "https://static.cnews.fr/img.jpg"
+    # une virgule qui fait partie de l'adresse ne la coupe pas
+    (b,) = parse_feed(SITEMAP.replace(one, b"https://static.cnews.fr/w_800,h_450/img.jpg"), 5)
+    assert b["image"] == "https://static.cnews.fr/w_800,h_450/img.jpg"
