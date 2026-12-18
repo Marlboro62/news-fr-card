@@ -8,7 +8,7 @@
  * © 2026 Marlboro62.
  */
 (() => {
-const CARD_VERSION = "0.1.5";
+const CARD_VERSION = "0.1.6";
 
 const DEFAULTS = {
   title: "Actualités",

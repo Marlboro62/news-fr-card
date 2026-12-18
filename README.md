@@ -173,6 +173,11 @@ Uniquement via les [issues GitHub](https://github.com/Marlboro62/news-fr-card/is
 
 ## Historique des versions
 
+### 0.1.6
+
+- ✨ **Image à côté du titre** : option `show_thumbs` (aussi dans l'éditeur), désactivée par défaut, pour afficher une petite image à côté de chaque titre quand le média en fournit une.
+- 🐛 **CNews** : image affichée aussi quand le média en donne plusieurs pour le même article.
+
 ### 0.1.5
 
 - 🐛 **Carte bien rechargée après la mise à jour** : numéro de version interne aligné (il était resté à 0.1.3).
