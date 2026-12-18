@@ -16,6 +16,7 @@ const DEFAULTS = {
   max_items: 10,
   show_all: true,
   show_images: true,
+  show_thumbs: false,
   hide_words: "",
   theme: "v2",
 };
@@ -151,6 +152,8 @@ class NewsFrCard extends HTMLElement {
     if (!this.shadowRoot) {
       this.attachShadow({ mode: "open" });
       this.shadowRoot.addEventListener("click", (ev) => this._click(ev));
+      // vignette illisible : retirée, le titre reprend toute la largeur (« error » ne remonte pas : phase de capture)
+      this.shadowRoot.addEventListener("error", (ev) => { if (ev.target.classList?.contains("thumb")) ev.target.remove(); }, true);
     }
     this._render();
   }
@@ -250,6 +253,8 @@ class NewsFrCard extends HTMLElement {
       const open = this._open.has(key);
       const url = safeUrl(a.url);
       const img = c.show_images !== false ? safeUrl(a.image) : "";
+      // vignette à côté du titre (en option), sauf quand la grande image de l'article est déjà déroulée
+      const thumb = c.show_thumbs === true && !(open && img) ? safeUrl(a.image) : "";
       const body = open ? `<div class="art">
           ${img ? `<img class="pic" src="${esc(img)}" alt="" loading="lazy" referrerpolicy="no-referrer">` : ""}
           <p class="sum">${a.summary ? esc(a.summary) : `<i>Pas de résumé dans le flux de ${esc(a.src.name)}.</i>`}</p>
@@ -258,6 +263,7 @@ class NewsFrCard extends HTMLElement {
         </div>` : "";
       return `<div class="row${open ? " open" : ""}">
         <button class="head" data-art="${esc(key)}" aria-expanded="${open}">
+          ${thumb ? `<img class="thumb" src="${esc(thumb)}" alt="" loading="lazy" referrerpolicy="no-referrer">` : ""}
           <span class="rb"><span class="rm"><i style="background:${a.src.color}"></i>${esc(a.src.name)}${ago(a.published, a.date_only) ? `<span class="when">${esc(ago(a.published, a.date_only))}</span>` : ""}</span>
           <span class="rt">${esc(a.title)}</span></span>
           <ha-icon class="chev" icon="mdi:chevron-down"></ha-icon>
@@ -327,6 +333,7 @@ header { display: flex; align-items: center; justify-content: space-between; gap
 .row:hover, .row.open { border-color: var(--f-line); }
 .head { display: flex; gap: 10px; align-items: center; width: 100%; padding: 9px 10px; background: none; border: 0; color: inherit;
   font: inherit; text-align: left; cursor: pointer; border-radius: 12px; }
+.thumb { width: 84px; height: 56px; object-fit: cover; border-radius: 8px; background: var(--f-line); flex: none; }
 .rb { min-width: 0; flex: 1; display: flex; flex-direction: column; gap: 3px; }
 .rm { display: flex; align-items: center; gap: 6px; font-size: .72rem; color: var(--f-muted); }
 .rm i { width: 8px; height: 8px; border-radius: 50%; flex: none; }
@@ -358,6 +365,7 @@ const EDITOR_SCHEMA = [
   { type: "grid", name: "", schema: [
     { name: "show_all", selector: { boolean: {} } },
     { name: "show_images", selector: { boolean: {} } },
+    { name: "show_thumbs", selector: { boolean: {} } },
   ] },
   { name: "hide_words", selector: { text: {} } },
   { name: "theme", selector: { select: { mode: "dropdown", options: [
@@ -370,6 +378,7 @@ const EDITOR_LABELS = {
   max_items: "Nombre de titres affichés (« Voir plus » pour la suite)",
   show_all: "Onglet « À la une » (tous les médias mélangés, du plus récent au plus ancien)",
   show_images: "Image de l'article quand on le déroule",
+  show_thumbs: "Petite image à côté de chaque titre, si le média en fournit une",
   hide_words: "Masquer les articles contenant (titre, résumé ou adresse ; mots séparés par des virgules, ex. : Testament, Horoscope)",
   theme: "Couleurs de la carte",
 };
