@@ -141,6 +141,7 @@ type: custom:news-fr-card
 | `max_items` | Nombre de titres affichés ; **Voir plus** affiche la suite | `10` |
 | `show_all` | Onglet **À la une** (tous les médias mélangés) | `true` |
 | `show_images` | Image de l'article quand on le déroule | `true` |
+| `show_thumbs` | Petite image à côté de chaque titre, si le média en fournit une dans son flux | `false` |
 | `theme` | `v2` (bleu nuit), `auto` (clair si Home Assistant est en mode clair), `ha` (thème de Home Assistant) | `v2` |
 
 Toutes les options sont aussi disponibles dans l'**éditeur visuel**. Le bas de la carte indique sa version, pratique pour les signalements.
@@ -159,7 +160,7 @@ max_items: 8
 ## Vie privée
 
 - Home Assistant télécharge les flux RSS publics des médias choisis : aucun compte, aucune donnée personnelle envoyée.
-- Les images des articles sont chargées par votre navigateur depuis le site du média, quand vous déroulez un article.
+- Les images des articles sont chargées par votre navigateur depuis le site du média, quand vous déroulez un article (ou dès l'affichage de la liste si `show_thumbs` est activé).
 - Le bouton **Lire l'article** ouvre le site du média dans un nouvel onglet.
 
 ## Support
