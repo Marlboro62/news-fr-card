@@ -14,6 +14,7 @@ SUMMARY_MAX = 600
 _TAGS = re.compile(r"<[^>]+>")
 _SPACES = re.compile(r"\s+")
 _IMG = re.compile(r"""<img[^>]+src=["']([^"']+)["']""", re.I)
+_URL_LIST = re.compile(r"\s*,\s*(?=https?://)")  # « https://a.jpg, https://b.jpg »
 _LOCAL = re.compile(r"^\{[^}]*\}")
 
 
@@ -116,7 +117,7 @@ def _image(item: ET.Element, kids: dict[str, list[ET.Element]], raw_summary: str
     for el in kids.get("image", []):  # Google Actualités : <image:image><image:loc>
         for sub in el:
             if _local(sub.tag) == "loc" and _web(sub.text):
-                return _web(sub.text)
+                return _web(_URL_LIST.split(sub.text.strip(), maxsplit=1)[0])  # CNews : parfois plusieurs adresses
     if raw_summary and (m := _IMG.search(html.unescape(raw_summary))):  # première image du résumé
         return _web(m.group(1))
     return None
